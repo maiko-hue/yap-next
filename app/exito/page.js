@@ -46,6 +46,7 @@ function ExitoContent() {
   const showSecuritySection = (destinoParam === "Yape");
   const mainTitle = tipoParam === 'ingreso' ? "¡Te yapearon!" : "¡Yapeaste!";
   const destinoLabel = tipoParam === 'ingreso' ? "Origen" : "Destino";
+  const destinoMostrado = destinoParam.trim().toUpperCase() === "BBVA" ? "Bbva Perú" : destinoParam;
 
   const finalOpNum = operacionParam || Math.floor(1000000 + Math.random() * 90000000).toString();
   const securityDigits = (codigoParam || finalOpNum.slice(-3)).split('');
@@ -275,7 +276,7 @@ function ExitoContent() {
             )}
             
             <span className="exito-label">{destinoLabel}</span>
-            <span className="exito-value">{destinoParam}</span>
+            <span className="exito-value">{destinoMostrado}</span>
             
             <span className="exito-label">Nro. de operación</span>
             <span className="exito-value">{finalOpNum}</span>
